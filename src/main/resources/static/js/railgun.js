@@ -34,11 +34,12 @@ function soltarEnCasilla(evento) {
     // REGLA 2: Las figuras deben ir al perímetro
     if (datosCarta.esFigura) {
         if (!esPerimetro) {
-            // alert("Las figuras solo pueden colocarse en el perímetro.");
+            alert("Las figuras solo pueden colocarse en el perímetro.");
             return;
         }
         casillaDestino.appendChild(cartaElemento);
         cartaElemento.removeAttribute("draggable");
+        actualizarContadorMazo(); // <--- Actualización tras mover figura
         return;
     }
 
@@ -52,13 +53,13 @@ function soltarEnCasilla(evento) {
             const contenedorMazo = document.getElementById('casilla-robo');
             const primerHijoMazo = contenedorMazo.firstChild; // Referencia al fondo del mazo
 
-            // 1. Devolver todas las cartas de la casilla al fondo del mazo manteniendo su orden
+            // 1. Devolver todas las cartas de la casilla al fondo del mazo
             cartasEnCasilla.forEach(carta => {
                 prepararCartaParaMazo(carta);
                 contenedorMazo.insertBefore(carta, primerHijoMazo);
             });
 
-            // 2. Insertar también el As en la casilla
+			// 2. Insertar también el As en la casilla
 			casillaDestino.appendChild(cartaElemento);
 			cartaElemento.removeAttribute("draggable");
 
@@ -70,7 +71,7 @@ function soltarEnCasilla(evento) {
                 const valorArrastrado = convertirValorANumero(datosCarta.valor);
 
                 if (valorArrastrado <= valorSuperior) {
-                    // alert("Debes colocar esta carta sobre una de valor MENOR.");
+                    alert("Debes colocar esta carta sobre una de valor MENOR.");
                     return;
                 }
             }
@@ -80,15 +81,34 @@ function soltarEnCasilla(evento) {
             cartaElemento.removeAttribute("draggable");
         }
 
-        // Actualizar el contador visual de cartas en el mazo de robo
-        const restantes = document.getElementById('casilla-robo').children.length;
-        document.getElementById('contador-mazo').innerText = restantes;
+        // Actualización sincrónica e inmediata del contador visual
+        actualizarContadorMazo();
     }
 }
 
 /**
- * Función auxiliar para reactivar la propiedad de arrastre
- * al devolver una carta al mazo de robo.
+ * Función centralizada que consulta en tiempo real cuántas cartas
+ * contiene la casilla de robo y actualiza el contador HTML.
+ */
+function actualizarContadorMazo() {
+    const contenedorMazo = document.getElementById('casilla-robo');
+
+    if (contenedorMazo) {
+        const totalCartas = contenedorMazo.querySelectorAll('.carta').length;
+        contenedorMazo.title = totalCartas + " carta(s)";
+    }
+	
+	const casillas = document.querySelectorAll('.casilla-riel');
+    casillas.forEach(casilla => {
+        if (!casilla.classList.contains('esquina')) {
+            const totalCartas = casilla.querySelectorAll('.carta').length;
+            casilla.title = totalCartas + " carta(s)";
+        }
+    });
+}
+
+/**
+ * Prepara una carta devuelta para ser arrastrable nuevamente.
  */
 function prepararCartaParaMazo(elementoCarta) {
     elementoCarta.setAttribute("draggable", "true");

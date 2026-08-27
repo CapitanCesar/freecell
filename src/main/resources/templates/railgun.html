@@ -15,9 +15,8 @@
 
 	<!-- ZONA DE ROBO: Renderiza todo el mazo dentro de la casilla -->
     <div class="contenedor-robo">
-		<span>Restantes en mazo: <strong id="contador-mazo" th:text="${#lists.size(mazo)}">0</strong></span>
         <h3>Carta a robar:</h3>
-        <div class="casilla-robo" id="casilla-robo">
+        <div class="casilla-robo" id="casilla-robo" th:title="${#lists.size(mazo) + ' carta(s)'}">
             <div th:each="carta, iter : ${mazo}" 
                  th:id="${'carta-robo-' + iter.index}"
                  class="carta" 
@@ -32,7 +31,7 @@
         </div>
     </div>
 
-	    <!-- TABLERO 5x5 CON ESQUINAS OCULTAS -->
+	<!-- TABLERO 5x5 CON ESQUINAS OCULTAS -->
     <div class="tablero-riel">
         <th:block th:each="f : ${#numbers.sequence(0, 4)}">
             <th:block th:each="c : ${#numbers.sequence(0, 4)}">
@@ -42,6 +41,7 @@
                                    esPerimetro=${(f == 0 or f == 4 or c == 0 or c == 4) and !esEsquina}">
                     
                     <div th:class="${esEsquina ? 'casilla-riel esquina' : (esPerimetro ? 'casilla-riel perimetro' : 'casilla-riel centro')}"
+					     th:title="${#lists.size(tablero[f][c]) + ' carta(s)'}"
                          ondragover="permitirSoltar(event)"
                          ondrop="soltarEnCasilla(event)">
                         
