@@ -2,55 +2,27 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Carta blanca</title>
-    
-    <!-- Enlace al archivo CSS externo usando Thymeleaf -->
+    <title>Carta blanca - Configuración</title>
     <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
-<body>
+<body class="body-config">
 
-    <h1>🂠 Carta blanca</h1>
+    <div class="tarjeta-config">
+        <h1>🂠 Carta blanca</h1>
+        <p>Introduce un número de semilla para una partida específica o déjalo vacío para una aleatoria.</p>
 
-    <!-- ZONA SUPERIOR: CASILLAS LIBRES Y SITIOS DE LLEGADA -->
-    <div class="zona-superior">
-        <div class="grupo-casillas">
-            <div class="casilla" th:each="i : ${#numbers.sequence(1, 4)}"
-                 ondragover="permitirSoltar(event)" ondrop="soltarCarta(event)">
-                <span class="etiqueta-zona" th:text="'Libre ' + ${i}"></span>
+        <!-- Formulario que envía la semilla a la ruta /juego -->
+        <form th:action="@{/juego}" method="get" class="formulario-semilla">
+            <div class="grupo-campo">
+                <label for="semilla">Número de Semilla:</label>
+                <input type="number" id="semilla" name="semilla" placeholder="Ej. 12345" class="input-semilla">
             </div>
-        </div>
 
-        <div class="grupo-llegada">
-            <div class="sitio-de-llegada" th:each="i : ${#numbers.sequence(1, 4)}"
-                 ondragover="permitirSoltar(event)" ondrop="soltarCarta(event)">
-                <span class="etiqueta-zona" th:text="'Llegada ' + ${i}"></span>
+            <div class="grupo-botones">
+                <button type="submit" class="boton-jugar">Iniciar Juego</button>
             </div>
-        </div>
+        </form>
     </div>
 
-    <!-- ZONA INFERIOR: 8 COLUMNAS DEL TABLERO -->
-    <div class="tablero">
-        <div class="columna" th:each="columna, colStat : ${columnas}" 
-             ondragover="permitirSoltar(event)" ondrop="soltarCarta(event)">
-            
-            <span class="etiqueta-zona" th:text="'Columna ' + ${colStat.count}"></span>
-            
-            <div class="carta" 
-                 th:each="carta, cartaStat : ${columna}" 
-                 th:id="'carta-' + ${colStat.index} + '-' + ${cartaStat.index}"
-                 draggable="true"
-                 ondragstart="arrastrar(event)"
-                 th:classappend="${carta.color}"
-                 th:data-valor="${carta.valor}"
-                 th:data-color="${carta.color}"
-                 th:data-palo="${carta.palo}">
-                <span th:text="${carta.valor}"></span>
-                <span th:text="${carta.simbolo}"></span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Enlace al archivo JavaScript externo usando Thymeleaf -->
-    <script th:src="@{/js/game.js}"></script>
 </body>
 </html>

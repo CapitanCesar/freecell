@@ -1,4 +1,64 @@
 /* ==========================================
+   ESTILOS PANTALLA DE CONFIGURACIÓN
+   ========================================== */
+
+.body-config {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.tarjeta-config {
+    background-color: #198754;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+}
+
+.formulario-semilla {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.grupo-campo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.input-semilla {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.boton-jugar {
+    background-color: #ffc107;
+    color: #000;
+    font-weight: bold;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.boton-jugar:hover {
+    background-color: #e0a800;
+}
+
+/* ==========================================
    ESTILOS GENERALES Y TABLERO DE FREECELL
    ========================================== */
 
