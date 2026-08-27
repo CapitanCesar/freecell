@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Freecell - Drag and Drop</title>
+    <title>Carta blanca</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -25,6 +25,30 @@
             overflow-x: auto;
             padding-bottom: 20px;
         }
+
+		.casilla {
+		    background-color: rgba(255, 255, 255, 0.08);
+		    border: 2px dashed rgba(255, 255, 255, 0.2);
+		    border-radius: 8px;
+		    width: 110px;
+		    min-height: 100px;
+		    padding: 8px;
+		    display: flex;
+		    flex-direction: column;
+		    gap: 8px;
+		}
+
+		.sitio-de-llegada {
+		    background-color: rgba(255, 255, 255, 0.08);
+		    border: 2px dashed rgba(255, 255, 255, 0.2);
+		    border-radius: 8px;
+		    width: 110px;
+		    min-height: 100px;
+		    padding: 8px;
+		    display: flex;
+		    flex-direction: column;
+		    gap: 8px;
+		}
 
         /* La zona contenedora de cada columna actuará como área para soltar cartas (Dropzone) */
         .columna {
@@ -71,9 +95,24 @@
 </head>
 <body>
 
-    <h1>🂠 Tablero Interactivo de Freecell</h1>
+    <h1>🂠 Carta blanca</h1>
 
-    <div class="tablero">
+	<div class="tablero">
+	    <!-- Mostramos 4 casillas vacías y 4 sitios de llegada -->
+	    <div th:class="${colStat.count < 5 ? 'casilla' : 'sitio-de-llegada'}" 
+	         th:each="columna, colStat : ${columnas}" 
+	         ondragover="permitirSoltar(event)" 
+	         th:ondrop="'soltarCarta(event)'">
+	        
+	        <div class="titulo-columna" 
+	             th:text="${colStat.count < 5 ? 'Casilla ' + colStat.count : 'Sitio de llegada ' + (colStat.count - 4)}">
+	            Casilla
+	        </div>
+
+	    </div>
+	</div>
+	
+	<div class="tablero">
         <!-- Recorremos las 8 columnas -->
         <!-- ondragover: Permite que la columna acepte elementos arrastrados sobre ella -->
         <!-- ondrop: Ejecuta la función JavaScript cuando se suelta una carta aquí -->
@@ -118,29 +157,29 @@
         }
 
         /**
-         * Paso 3: Se dispara cuando la carta se suelta sobre una columna.
-         * Recupera el ID de la carta y la mueve físicamente al final de la columna elegida.
+         * Paso 3: Se dispara cuando la carta se suelta sobre cualquier contenedor válido.
+         * Recupera el ID de la carta y la mueve físicamente al final del contenedor elegido.
          */
-        function soltarCarta(evento) {
-            evento.preventDefault();
-            
-            // Obtenemos el ID de la carta arrastrada
-            const idCarta = evento.dataTransfer.getData("text/plain");
-            const elementoCarta = document.getElementById(idCarta);
+		 function soltarCarta(evento) {
+		     // Evita el comportamiento por defecto del navegador (que suele ser abrir enlaces o no permitir soltar)
+		     evento.preventDefault();
+		     
+		     // 1. Obtenemos el ID de la carta que se almacenó durante el evento ondragstart
+		     const idCarta = evento.dataTransfer.getData("text/plain");
+		     const elementoCarta = document.getElementById(idCarta);
 
-            // Identificamos el contenedor de la columna donde se soltó la carta
-            let destino = evento.target;
-            
-            // Si el usuario soltó la carta sobre otra carta, buscamos la columna contenedora padre
-            if (!destino.classList.contains('columna')) {
-                destino = destino.closest('.columna');
-            }
+		     // 2. Identificamos exactamente qué elemento HTML recibió la carta soltada
+		     const puntoDeGota = evento.target;
+		     
+		     // 3. Buscamos el contenedor válido más cercano usando selectores CSS separados por comas.
+		     // .closest() analiza el elemento actual y sus padres hasta encontrar la primera coincidencia.
+		     const zonaDestino = puntoDeGota.closest('.columna, .casilla, .sitio-de-llegada');
 
-            // Movemos la carta al final de la nueva columna en el HTML
-            if (destino && elementoCarta) {
-                destino.appendChild(elementoCarta);
-            }
-        }
+		     // 4. Si existe una zona destino válida y pudimos encontrar la carta, la movemos
+		     if (zonaDestino && elementoCarta) {
+		         zonaDestino.appendChild(elementoCarta);
+		     }
+		 }
     </script>
 
 </body>
