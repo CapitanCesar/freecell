@@ -279,12 +279,90 @@ h1 {
     pointer-events: none;
 }
 
-/* Ocultar cartas apiladas en casillas del centro */
-.casilla-riel.centro .carta:not(:last-child) {
-    display: none;
-}
-
-/* Oculta todas las cartas del mazo de robo excepto la superior (último hijo) */
+/* Oculta las cartas apiladas (excepto la superior) en cualquier casilla del tablero o mazo */
+.casilla-riel.centro .carta:not(:last-child),
+.casilla-riel.perimetro .carta:not(:first-child),
 .casilla-robo .carta:not(:last-child) {
     display: none;
 }
+
+/* ==========================================
+   ESTADOS DE FIGURA Y ARMADURA (CAÑÓN DE RIEL)
+   ========================================== */
+
+/* Resaltado para casillas con figura viva */
+.casilla-riel.perimetro[data-estado="viva"] {
+    border: 2px solid #28a745;
+    box-shadow: 0 0 8px rgba(40, 167, 69, 0.5);
+    position: relative;
+}
+
+/* Resaltado para casillas con figura derrotada */
+.casilla-riel.perimetro[data-estado="derrotada"] {
+    border: 2px solid #dc3545;
+    opacity: 0.6;
+    position: relative;
+}
+
+/* Indicador gráfico de Armadura sobre el perímetro */
+.casilla-riel.perimetro[data-armadura]:not([data-armadura="0"])::after {
+    content: "🛡️ " attr(data-armadura);
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: #0d6efd;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 10px;
+    border: 1px solid #ffffff;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================
+   PANEL DE REGISTRO / LOG DE COMBATE
+   ========================================== */
+
+.panel-log-combate {
+    width: 300px;
+    background-color: #1e1e1e;
+    color: #f1f1f1;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    font-family: monospace;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.panel-log-combate h3 {
+    margin: 0;
+    font-size: 14px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 6px;
+    color: #ffca28;
+}
+
+.log-mensajes {
+    height: 250px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mensaje-log {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    line-height: 1.3;
+}
+
+/* Colores según tipo de evento */
+.mensaje-log.info { background-color: #2b3035; color: #adb5bd; }
+.mensaje-log.ataque { background-color: #0d47a1; color: #e3f2fd; }
+.mensaje-log.victoria { background-color: #1b5e20; color: #e8f5e9; font-weight: bold; }
+.mensaje-log.fallo { background-color: #4a148c; color: #f3e5f5; }
