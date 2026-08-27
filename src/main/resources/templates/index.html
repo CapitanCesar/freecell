@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Freecell - Drag and Drop</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f5132;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .tablero {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+        }
+
+        /* La zona contenedora de cada columna actuará como área para soltar cartas (Dropzone) */
+        .columna {
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            width: 110px;
+            min-height: 500px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .titulo-columna {
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            color: #a3cfbb;
+            margin-bottom: 4px;
+            user-select: none;
+        }
+
+        /* Estilo interactivo para las cartas */
+        .carta {
+            background-color: #ffffff;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+            cursor: grab; /* Cambia el cursor para indicar que el elemento es arrastrable */
+            user-select: none;
+        }
+
+        .carta:active {
+            cursor: grabbing;
+        }
+
+        .rojo { color: #dc3545; }
+        .negro { color: #212529; }
+    </style>
+</head>
+<body>
+
+    <h1>🂠 Tablero Interactivo de Freecell</h1>
+
+    <div class="tablero">
+        <!-- Recorremos las 8 columnas -->
+        <!-- ondragover: Permite que la columna acepte elementos arrastrados sobre ella -->
+        <!-- ondrop: Ejecuta la función JavaScript cuando se suelta una carta aquí -->
+        <div class="columna" 
+             th:each="columna, colStat : ${columnas}" 
+             ondragover="permitirSoltar(event)" 
+             th:ondrop="'soltarCarta(event)'">
+            
+            <div class="titulo-columna" th:text="'Columna ' + ${colStat.count}">Columna</div>
+            
+            <!-- Asignamos un ID único a cada carta usando el número de columna y de carta -->
+            <!-- draggable="true": Habilita la API nativa de arrastre en HTML5 -->
+            <!-- ondragstart: Almacena el ID de la carta que se está moviendo -->
+            <div class="carta" 
+                 th:each="carta, cartaStat : ${columna}" 
+                 th:id="'carta-' + ${colStat.index} + '-' + ${cartaStat.index}"
+                 draggable="true"
+                 ondragstart="arrastrar(event)"
+                 th:classappend="${carta.color}">
+                <span th:text="${carta.valor}"></span>
+                <span th:text="${carta.simbolo}"></span>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Paso 1: Se dispara cuando el usuario empieza a arrastrar una carta.
+         * Guarda el ID de la carta en la memoria de transferencia de datos del navegador.
+         */
+        function arrastrar(evento) {
+            evento.dataTransfer.setData("text/plain", evento.target.id);
+        }
+
+        /**
+         * Paso 2: Por defecto, el navegador no permite soltar elementos dentro de otros.
+         * event.preventDefault() deshabilita ese comportamiento para autorizar el soltado.
+         */
+        function permitirSoltar(evento) {
+            evento.preventDefault();
+        }
+
+        /**
+         * Paso 3: Se dispara cuando la carta se suelta sobre una columna.
+         * Recupera el ID de la carta y la mueve físicamente al final de la columna elegida.
+         */
+        function soltarCarta(evento) {
+            evento.preventDefault();
+            
+            // Obtenemos el ID de la carta arrastrada
+            const idCarta = evento.dataTransfer.getData("text/plain");
+            const elementoCarta = document.getElementById(idCarta);
+
+            // Identificamos el contenedor de la columna donde se soltó la carta
+            let destino = evento.target;
+            
+            // Si el usuario soltó la carta sobre otra carta, buscamos la columna contenedora padre
+            if (!destino.classList.contains('columna')) {
+                destino = destino.closest('.columna');
+            }
+
+            // Movemos la carta al final de la nueva columna en el HTML
+            if (destino && elementoCarta) {
+                destino.appendChild(elementoCarta);
+            }
+        }
+    </script>
+
+</body>
+</html>
