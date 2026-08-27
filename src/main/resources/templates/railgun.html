@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cañón de Riel</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+    <h1>🎯 Cañón de Riel</h1>
+    
+    <div class="panel-info">
+        <span>Cartas en el mazo de robo: <strong th:text="${cartasMazo}">0</strong></span>
+        <a th:href="@{/railgun}" class="boton-reiniciar">Nuevo Juego</a>
+    </div>
+
+    <!-- Tablero de cuadrícula 5x5 -->
+    <div class="tablero-riel">
+        <th:block th:each="f : ${#numbers.sequence(0, 4)}">
+            <th:block th:each="c : ${#numbers.sequence(0, 4)}">
+                
+                <!-- Identificar si es una casilla del perímetro (pertenece a bordes) -->
+                <div th:class="${(f == 0 || f == 4 || c == 0 || c == 4) ? 'casilla-riel perimetro' : 'casilla-riel centro'}">
+                    
+                    <!-- Mostrar carta si existe en esta posición -->
+                    <div th:if="${tablero[f][c] != null}" 
+                         class="carta" 
+                         th:classappend="${tablero[f][c].color}">
+                        <span th:text="${tablero[f][c].valor}"></span>
+                        <span th:text="${tablero[f][c].simbolo}"></span>
+                    </div>
+
+                </div>
+
+            </th:block>
+        </th:block>
+    </div>
+
+</body>
+</html>

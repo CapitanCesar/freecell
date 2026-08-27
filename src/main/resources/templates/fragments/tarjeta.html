@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+    <!-- Fragmento reutilizable de la tarjeta de configuración -->
+    <div th:fragment="tarjetaJuego(titulo, ruta, descripcion)" class="tarjeta-config">
+        <h2 th:text="${titulo}">Título del Juego</h2>
+        <p th:text="${descripcion}">Descripción de la partida</p>
+
+        <form th:action="@{${ruta}}" method="get" class="formulario-semilla">
+            <div class="grupo-campo">
+                <label>Número de Semilla:</label>
+                <input type="number" name="semilla" placeholder="Ej. 12345" class="input-semilla">
+            </div>
+
+            <div class="grupo-botones">
+                <button type="submit" class="boton-jugar">Iniciar Juego</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,26 +1,71 @@
 /* ==========================================
-   ESTILOS PANTALLA DE CONFIGURACIÓN
+   ESTILOS GENERALES DE LA PANTALLA PRINCIPAL
    ========================================== */
 
 .body-config {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 80vh;
+    min-height: 100vh;
+    background-color: #0f5132;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
+.contenedor-principal {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+}
+
+.titulo-menu {
+    color: #ffffff;
+    font-size: 32px;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+/* --- CONTENEDOR FLEXBOX REUTILIZABLE --- */
+.contenedor-juegos {
+    display: flex;
+    flex-wrap: wrap; /* Permite que las tarjetas bajen si la pantalla es estrecha */
+    justify-content: center;
+    gap: 25px; /* Espacio uniforme entre tarjetas */
+}
+
+/* --- TARJETA DE CONFIGURACIÓN MODULAR --- */
 .tarjeta-config {
     background-color: #198754;
     padding: 30px;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
     text-align: center;
+    
+    /* Crecimiento y tamaño base flexible */
+    flex: 1 1 350px; 
     max-width: 400px;
-    width: 100%;
+    box-sizing: border-box;
+
+    /* Distribución interna en columna */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.tarjeta-config h2 {
+    margin-top: 0;
+    color: #ffffff;
+}
+
+.tarjeta-config p {
+    color: #d1e7dd;
+    font-size: 14px;
+    min-height: 40px;
 }
 
 .formulario-semilla {
-    margin-top: 20px;
+    margin-top: 15px;
     display: flex;
     flex-direction: column;
     gap: 15px;
@@ -44,14 +89,15 @@
 
 .boton-jugar {
     background-color: #ffc107;
-    color: #000;
+    color: #000000;
     font-weight: bold;
     border: none;
     padding: 12px;
     border-radius: 6px;
     font-size: 16px;
     cursor: pointer;
-    transition: background 0.2s;
+    width: 100%;
+    transition: background-color 0.2s;
 }
 
 .boton-jugar:hover {
@@ -160,4 +206,50 @@ h1 {
 
 .sitio-de-llegada .carta:not(:last-child) {
     display: none;
+}
+
+/* ==========================================
+   ESTILOS CAÑÓN DE RIEL (TABLERO 5x5)
+   ========================================== */
+
+.panel-info {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.boton-reiniciar {
+    margin-left: 15px;
+    color: #ffc107;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.tablero-riel {
+    display: grid;
+    grid-template-columns: repeat(5, 90px);
+    grid-template-rows: repeat(5, 120px);
+    gap: 10px;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.casilla-riel {
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Zona del centro (3x3) */
+.casilla-riel.centro {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+}
+
+/* Zona del perímetro (reservada para figuras) */
+.casilla-riel.perimetro {
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 2px dashed #ffc107;
 }
