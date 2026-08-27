@@ -50,20 +50,28 @@ public class HomeController {
 
     @GetMapping("/railgun")
     public String iniciarRailgun(@RequestParam(name = "semilla", required = false) Long semilla, Model model) {
-    	if (semilla == null) {
+        if (semilla == null) {
             semilla = System.currentTimeMillis() % 100000;
         }
 
-    	List<Carta> mazo = crearMazoCanonDeRiel();
-    	Random random = new Random(semilla);
+        List<Carta> mazo = crearMazoCanonDeRiel();
+        Random random = new Random(semilla);
         Collections.shuffle(mazo, random);
 
-        // Matriz de 5x5 para representar el tablero completo
-        Carta[][] tablero = new Carta[5][5];
+        // Estructura de Tablero: 5 filas x 5 columnas, donde cada casilla es una List<Carta> (pila)
+        List<List<List<Carta>>> tablero = new ArrayList<>();
+        for (int f = 0; f < 5; f++) {
+            List<List<Carta>> fila = new ArrayList<>();
+            for (int c = 0; c < 5; c++) {
+                fila.add(new ArrayList<>()); // Pila vacía por defecto
+            }
+            tablero.add(fila);
+        }
+
         List<Carta> mazoRobo = new ArrayList<>();
         List<Carta> numerosIniciales = new ArrayList<>();
 
-        // Separar las primeras 9 cartas numéricas (sin J, Q, K) para el 3x3 central
+        // Separar 9 cartas numéricas iniciales para el centro 3x3
         for (Carta carta : mazo) {
             boolean esFigura = carta.getValor().equals("J") || carta.getValor().equals("Q") || carta.getValor().equals("K");
             if (!esFigura && numerosIniciales.size() < 9) {
@@ -73,17 +81,17 @@ public class HomeController {
             }
         }
 
-        // Colocar las 9 cartas numéricas en las posiciones centrales (filas 1-3, columnas 1-3)
+        // Poblar el centro 3x3 (filas 1 a 3, columnas 1 a 3) con 1 carta inicial cada una
         int idx = 0;
-        for (int fila = 1; fila <= 3; fila++) {
-            for (int col = 1; col <= 3; col++) {
-                tablero[fila][col] = numerosIniciales.get(idx++);
+        for (int f = 1; f <= 3; f++) {
+            for (int c = 1; c <= 3; c++) {
+                tablero.get(f).get(c).add(numerosIniciales.get(idx++));
             }
         }
 
-        model.addAttribute("semilla", semilla);
         model.addAttribute("tablero", tablero);
-        model.addAttribute("cartasMazo", mazoRobo.size());
+        model.addAttribute("mazo", mazoRobo.reversed());
+        model.addAttribute("semilla", semilla);
 
         return "railgun";
     }

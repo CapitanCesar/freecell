@@ -1,17 +1,82 @@
-/* ==========================================
-   ESTILOS GENERALES DE LA PANTALLA PRINCIPAL
-   ========================================== */
+/* ============================================================
+   1. VARIABLES GLOBALES Y RESET BASE
+   ============================================================ */
+:root {
+    /* Paleta de colores principal */
+    --color-bg-tablero: #0f5132;
+    --color-tarjeta-bg: #198754;
+    --color-acento: #ffc107;
+    --color-acento-hover: #e0a800;
+    --color-texto-blanco: #ffffff;
+    --color-texto-suave: #d1e7dd;
+    
+    /* Colores de cartas y bordes */
+    --color-carta-roja: #dc3545;
+    --color-carta-negra: #212529;
+    --border-faint: rgba(255, 255, 255, 0.15);
+    --border-dashed: rgba(255, 255, 255, 0.3);
+    
+    /* Tipografía */
+    --fuente-app: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
 
-.body-config {
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-app);
+    background-color: var(--color-bg-tablero);
+    color: var(--color-texto-blanco);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Modificador cuando la pantalla actúa como menú inicial */
+body.body-config {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    background-color: #0f5132;
-    margin: 0;
-    padding: 20px;
-    box-sizing: border-box;
 }
+
+h1 {
+    text-align: center;
+    font-weight: 300;
+    margin-bottom: 20px;
+}
+
+/* ============================================================
+   2. COMPONENTES COMUNES Y REUTILIZABLES
+   ============================================================ */
+
+/* Componente base de Carta */
+.carta {
+    background-color: #ffffff;
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    cursor: grab;
+    user-select: none;
+    width: 85%;
+}
+
+.rojo { color: var(--color-carta-roja); }
+.negro { color: var(--color-carta-negra); }
+
+/* Paneles de información e instrucciones */
+.panel-info {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+/* ============================================================
+   3. PANTALLA DE MENÚ / CONFIGURACIÓN (INDEX)
+   ============================================================ */
 
 .contenedor-principal {
     width: 100%;
@@ -20,34 +85,26 @@
 }
 
 .titulo-menu {
-    color: #ffffff;
     font-size: 32px;
     margin-bottom: 30px;
     font-weight: 300;
 }
 
-/* --- CONTENEDOR FLEXBOX REUTILIZABLE --- */
 .contenedor-juegos {
     display: flex;
-    flex-wrap: wrap; /* Permite que las tarjetas bajen si la pantalla es estrecha */
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 25px; /* Espacio uniforme entre tarjetas */
+    gap: 25px;
 }
 
-/* --- TARJETA DE CONFIGURACIÓN MODULAR --- */
 .tarjeta-config {
-    background-color: #198754;
+    background-color: var(--color-tarjeta-bg);
     padding: 30px;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
     text-align: center;
-    
-    /* Crecimiento y tamaño base flexible */
     flex: 1 1 350px; 
     max-width: 400px;
-    box-sizing: border-box;
-
-    /* Distribución interna en columna */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -55,11 +112,10 @@
 
 .tarjeta-config h2 {
     margin-top: 0;
-    color: #ffffff;
 }
 
 .tarjeta-config p {
-    color: #d1e7dd;
+    color: var(--color-texto-suave);
     font-size: 14px;
     min-height: 40px;
 }
@@ -84,11 +140,10 @@
     border-radius: 6px;
     border: none;
     font-size: 16px;
-    box-sizing: border-box;
 }
 
 .boton-jugar {
-    background-color: #ffc107;
+    background-color: var(--color-acento);
     color: #000000;
     font-weight: bold;
     border: none;
@@ -101,28 +156,13 @@
 }
 
 .boton-jugar:hover {
-    background-color: #e0a800;
+    background-color: var(--color-acento-hover);
 }
 
-/* ==========================================
-   ESTILOS GENERALES Y TABLERO DE FREECELL
-   ========================================== */
+/* ============================================================
+   4. JUEGO: CARTA BLANCA / FREECELL
+   ============================================================ */
 
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #0f5132;
-    color: white;
-    margin: 0;
-    padding: 20px;
-}
-
-h1 {
-    text-align: center;
-    font-weight: 300;
-    margin-bottom: 20px;
-}
-
-/* --- ZONA SUPERIOR: CASILLAS LIBRES Y LLEGADA --- */
 .zona-superior {
     display: flex;
     justify-content: center;
@@ -137,7 +177,7 @@ h1 {
 
 .casilla, .sitio-de-llegada {
     background-color: rgba(0, 0, 0, 0.2);
-    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border: 2px dashed var(--border-dashed);
     border-radius: 8px;
     width: 100px;
     height: 75px;
@@ -146,14 +186,17 @@ h1 {
     align-items: center;
     justify-content: flex-start;
     padding: 5px;
-    box-sizing: border-box;
 }
 
 .sitio-de-llegada {
-    border-color: #ffc107;
+    border-color: var(--color-acento);
 }
 
-/* --- ZONA INFERIOR: COLUMNAS PRINCIPALES --- */
+/* Ocultar cartas apiladas en llegada */
+.sitio-de-llegada .carta:not(:last-child) {
+    display: none;
+}
+
 .tablero {
     display: flex;
     justify-content: center;
@@ -163,7 +206,7 @@ h1 {
 
 .columna {
     background-color: rgba(255, 255, 255, 0.05);
-    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border: 2px dashed var(--border-faint);
     border-radius: 8px;
     width: 100px;
     min-height: 400px;
@@ -171,7 +214,6 @@ h1 {
     display: flex;
     flex-direction: column;
     gap: 5px;
-    box-sizing: border-box;
 }
 
 .etiqueta-zona {
@@ -182,53 +224,32 @@ h1 {
     text-align: center;
 }
 
-/* --- ESTILOS DE CADA CARTA --- */
-.carta {
-    background-color: #ffffff;
-    border-radius: 6px;
-    padding: 8px;
-    text-align: center;
-    font-weight: bold;
-    font-size: 16px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-    cursor: grab;
-    user-select: none;
-    width: 85%;
-}
-
-.rojo { color: #dc3545; }
-.negro { color: #212529; }
-
 /* ============================================================
-   REGLA DE APILAMIENTO EN SITIOS DE LLEGADA
-   Oculta todas las cartas inferiores dejando visible solo la última
+   5. JUEGO: CAÑÓN DE RIEL
    ============================================================ */
 
-.sitio-de-llegada .carta:not(:last-child) {
-    display: none;
-}
-
-/* ==========================================
-   ESTILOS CAÑÓN DE RIEL (TABLERO 5x5)
-   ========================================== */
-
-.panel-info {
-    text-align: center;
+.contenedor-robo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin-bottom: 20px;
-    font-size: 18px;
 }
 
-.boton-reiniciar {
-    margin-left: 15px;
-    color: #ffc107;
-    text-decoration: none;
-    font-weight: bold;
+.casilla-robo {
+    width: 90px;
+    height: 50px;
+    border: 2px dashed var(--color-acento);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.2);
 }
 
 .tablero-riel {
     display: grid;
     grid-template-columns: repeat(5, 90px);
-    grid-template-rows: repeat(5, 120px);
+    grid-template-rows: repeat(5, 50px);
     gap: 10px;
     justify-content: center;
     margin: 0 auto;
@@ -239,17 +260,31 @@ h1 {
     display: flex;
     justify-content: center;
     align-items: center;
-    box-sizing: border-box;
 }
 
-/* Zona del centro (3x3) */
+/* Tipos de casillas en la cuadrícula 5x5 */
 .casilla-riel.centro {
     background-color: rgba(255, 255, 255, 0.1);
-    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border: 2px dashed var(--border-dashed);
+    position: relative;
 }
 
-/* Zona del perímetro (reservada para figuras) */
 .casilla-riel.perimetro {
     background-color: rgba(0, 0, 0, 0.25);
-    border: 2px dashed #ffc107;
+    border: 2px dashed var(--color-acento);
+}
+
+.casilla-riel.esquina {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Ocultar cartas apiladas en casillas del centro */
+.casilla-riel.centro .carta:not(:last-child) {
+    display: none;
+}
+
+/* Oculta todas las cartas del mazo de robo excepto la superior (último hijo) */
+.casilla-robo .carta:not(:last-child) {
+    display: none;
 }
