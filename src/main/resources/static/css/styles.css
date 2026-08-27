@@ -1,0 +1,103 @@
+/* ==========================================
+   ESTILOS GENERALES Y TABLERO DE FREECELL
+   ========================================== */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f5132;
+    color: white;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    font-weight: 300;
+    margin-bottom: 20px;
+}
+
+/* --- ZONA SUPERIOR: CASILLAS LIBRES Y LLEGADA --- */
+.zona-superior {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.grupo-casillas, .grupo-llegada {
+    display: flex;
+    gap: 10px;
+}
+
+.casilla, .sitio-de-llegada {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    width: 100px;
+    height: 75px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+.sitio-de-llegada {
+    border-color: #ffc107;
+}
+
+/* --- ZONA INFERIOR: COLUMNAS PRINCIPALES --- */
+.tablero {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    overflow-x: auto;
+}
+
+.columna {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    width: 100px;
+    min-height: 400px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    box-sizing: border-box;
+}
+
+.etiqueta-zona {
+    font-size: 11px;
+    color: #a3cfbb;
+    margin-bottom: 5px;
+    user-select: none;
+    text-align: center;
+}
+
+/* --- ESTILOS DE CADA CARTA --- */
+.carta {
+    background-color: #ffffff;
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    cursor: grab;
+    user-select: none;
+    width: 85%;
+}
+
+.rojo { color: #dc3545; }
+.negro { color: #212529; }
+
+/* ============================================================
+   REGLA DE APILAMIENTO EN SITIOS DE LLEGADA
+   Oculta todas las cartas inferiores dejando visible solo la última
+   ============================================================ */
+
+.sitio-de-llegada .carta:not(:last-child) {
+    display: none;
+}
