@@ -84,19 +84,103 @@ h1 {
 }
 
 /* ============================================================
-   3. PANTALLA DE MENÚ / CONFIGURACIÓN (INDEX)
+   3. PANTALLA DE MENÚ / CONFIGURACIÓN (INDEX) - ESTILO FUNKY
    ============================================================ */
 
-.contenedor-principal {
-    width: 100%;
-    max-width: 900px;
-    text-align: center;
+/* Fondo dinámico con degradado animado */
+body.body-config {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #051d12, #0f5132, #1b4d3e, #0a3822);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
 }
 
-.titulo-menu {
-    font-size: 32px;
-    margin-bottom: 30px;
-    font-weight: 300;
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ------------------------------------------------------------
+   CARTAS VOLANDO EN EL FONDO
+   ------------------------------------------------------------ */
+.fondo-animado {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.carta-flotante {
+    position: absolute;
+    font-size: 9rem;
+    color: rgba(255, 255, 255, 0.08);
+    user-select: none;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+    animation: flotarRotar 14s infinite ease-in-out;
+}
+
+/* Posiciones individuales y retardos para variabilidad */
+.carta-flotante.pos1 { top: 10%; left: 8%;  animation-duration: 16s; animation-delay: 0s; }
+.carta-flotante.pos2 { top: 65%; left: 80%; animation-duration: 20s; animation-delay: -3s; }
+.carta-flotante.pos3 { top: 20%; left: 75%; animation-duration: 18s; animation-delay: -5s; }
+.carta-flotante.pos4 { top: 70%; left: 15%; animation-duration: 15s; animation-delay: -2s; }
+.carta-flotante.pos5 { top: 40%; left: 48%; animation-duration: 22s; animation-delay: -7s; }
+
+@keyframes flotarRotar {
+    0% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+    }
+    50% {
+        transform: translateY(-40px) rotate(15deg) scale(1.1);
+    }
+    100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+    }
+}
+
+/* ------------------------------------------------------------
+   EFECTO DE OLAS / DISTORSIÓN EN EL FONDO
+   ------------------------------------------------------------ */
+.ola {
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    width: 200%;
+    height: 180px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 40%;
+    animation: olaMovimiento 12s infinite linear;
+}
+
+.ola.ola2 {
+    bottom: -70px;
+    background: rgba(255, 193, 7, 0.02); /* Destello amarillo */
+    animation-duration: 18s;
+    animation-direction: reverse;
+}
+
+@keyframes olaMovimiento {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ------------------------------------------------------------
+   TARJETAS CON CRISTALIZACIÓN (GLASSMORPHISM) Y ELEVACIÓN 3D
+   ------------------------------------------------------------ */
+.contenedor-principal {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    text-align: center;
 }
 
 .contenedor-juegos {
@@ -106,27 +190,47 @@ h1 {
     gap: 25px;
 }
 
+.titulo-menu {
+    font-size: 38px;
+    margin-bottom: 35px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    animation: pulsoTitulo 3s infinite ease-in-out;
+}
+
+@keyframes pulsoTitulo {
+    0%, 100% { transform: scale(1); text-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+    50% { transform: scale(1.02); text-shadow: 0 0 15px var(--color-acento); }
+}
+
 .tarjeta-config {
-    background-color: var(--color-tarjeta-bg);
+    /* Efecto Cristal (Glassmorphism) */
+    background: rgba(25, 135, 84, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    
     padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
     text-align: center;
     flex: 1 1 350px; 
     max-width: 400px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    
+    /* Transición suave para animación de Hover */
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                box-shadow 0.4s ease, 
+                border-color 0.4s ease;
 }
 
-.tarjeta-config h2 {
-    margin-top: 0;
-}
-
-.tarjeta-config p {
-    color: var(--color-texto-suave);
-    font-size: 14px;
-    min-height: 40px;
+/* Efecto de elevación y neón al pasar el cursor */
+.tarjeta-config:hover {
+    transform: translateY(-12px) scale(1.02);
+    border-color: var(--color-acento);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 
+                0 0 20px rgba(255, 193, 7, 0.4);
 }
 
 .formulario-semilla {
@@ -142,6 +246,7 @@ h1 {
     align-items: flex-start;
     gap: 5px;
 }
+
 
 .input-semilla {
     width: 100%;
@@ -204,9 +309,6 @@ h1 {
     transition: background-color 0.2s;
 }
 
-.boton-jugar:hover {
-    background-color: var(--color-acento-hover);
-}
 
 /* ============================================================
    4. JUEGO: CARTA BLANCA / FREECELL

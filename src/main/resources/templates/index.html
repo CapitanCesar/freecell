@@ -7,15 +7,30 @@
 </head>
 <body class="body-config">
 
+    <!-- FONDO DECORATIVO ANIMADO -->
+    <div class="fondo-animado">
+        <!-- Olas dinámicas -->
+        <div class="ola ola1"></div>
+        <div class="ola ola2"></div>
+
+        <!-- Cartas flotantes en 3D -->
+        <div class="carta-flotante pos1">🂡</div>
+        <div class="carta-flotante pos2">🂮</div>
+        <div class="carta-flotante pos3">🃁</div>
+        <div class="carta-flotante pos4">🃞</div>
+        <div class="carta-flotante pos5">🂢</div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
     <div class="contenedor-principal">
-        <h1 class="titulo-menu">🂠 Selecciona tu Juego</h1>
+        <h1 class="titulo-menu">Selecciona tu Juego</h1>
 
         <div class="contenedor-juegos">
             
-            <!-- Invocación al fragmento externo (archivo 'fragments/tarjeta.html', fragmento 'tarjetaJuego') -->
+            <!-- Invocación a los fragmentos existentes -->
             <div th:replace="~{fragments/tarjeta :: tarjetaJuego('🂠 Carta Blanca', '/freecell', 'Introduce una semilla para una partida específica o déjala vacía.')}"></div>
 
-            <div th:replace="~{fragments/tarjeta :: tarjetaJuego('🎯 Cañón de Riel', '/railgun', 'Introduce una semilla para configurar la posición del tablero.')}"></div>
+            <div th:replace="~{fragments/tarjeta :: tarjetaJuego('⚔ Cañón de Riel', '/railgun', 'Introduce una semilla para configurar la posición del tablero.')}"></div>
 
         </div>
     </div>
