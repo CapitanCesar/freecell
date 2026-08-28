@@ -21,6 +21,17 @@
         <div class="carta-flotante pos5">🂢</div>
     </div>
 
+	<!-- REPRODUCTOR DE AUDIO DE FONDO -->
+    <audio id="musica-fondo" loop>
+        <source th:src="@{/audio/fondo.mp3}" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <!-- BOTÓN FLOTANTE DE CONTROL DE MÚSICA -->
+    <button id="btn-musica" class="boton-musica-flotante" onclick="conmutarMusica()">
+        🔇 Música
+    </button>
+
     <!-- CONTENIDO PRINCIPAL -->
     <div class="contenedor-principal">
         <h1 class="titulo-menu">Selecciona tu Juego</h1>
@@ -35,5 +46,41 @@
         </div>
     </div>
 
+	<!-- SCRIPT DE CONTROL DE AUDIO -->
+    <script>
+        const audio = document.getElementById('musica-fondo');
+        const btnMusica = document.getElementById('btn-musica');
+        let musicaIniciada = false;
+
+        /**
+         * Alterna la reproducción y pausa de la música de fondo
+         */
+        function conmutarMusica() {
+            if (audio.paused) {
+                audio.play();
+                btnMusica.innerText = '🔊 Música';
+                btnMusica.classList.add('activa');
+            } else {
+                audio.pause();
+                btnMusica.innerText = '🔇 Música';
+                btnMusica.classList.remove('activa');
+            }
+        }
+
+        /**
+         * Inicia el audio en el primer clic del usuario para cumplir con las políticas del navegador
+         */
+        document.addEventListener('click', () => {
+            if (!musicaIniciada) {
+                audio.play().then(() => {
+                    btnMusica.innerText = '🔊 Música';
+                    btnMusica.classList.add('activa');
+                    musicaIniciada = true;
+                }).catch(error => {
+                    console.log("El navegador bloqueó la reproducción automática inicial:", error);
+                });
+            }
+        }, { once: true }); // Se ejecuta solo una vez
+    </script>
 </body>
 </html>
