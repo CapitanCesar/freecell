@@ -150,66 +150,120 @@ function colocarCartaEnCasilla(casilla, cartaElemento) {
 }
 
 // ==========================================
-// 5. SISTEMA DE ATAQUE Y LOGGING (ACTUALIZADO)
+// 5. SISTEMA DE ATAQUE Y LOGGING (CON FILTRADO POR COLOR Y PALO)
 // ==========================================
 
 function ejecutarAtaqueDesdeCentro(filaOrigen, colOrigen) {
-    // 1. ATAQUE HORIZONTAL
-    let sumaFila = 0;
-    for (let c = 1; c <= 3; c++) {
-        if (c !== colOrigen) {
-            sumaFila += obtenerValorCartaSuperior(filaOrigen, c);
-        }
-    }
-    agregarLogCombate(`⚔️ Ataque Horizontal (Fila ${filaOrigen}): Fuerza total = ${sumaFila}`, 'ataque');
-    evaluarAtaqueAFigura(filaOrigen, 0, sumaFila, 'Izquierda');
-    evaluarAtaqueAFigura(filaOrigen, 4, sumaFila, 'Derecha');
+    const direcciones = [
+        { nombre: 'Izquierda', deltaF: 0,  deltaC: -1, fTarget: filaOrigen, cTarget: 0 },
+        { nombre: 'Derecha',   deltaF: 0,  deltaC: 1,  fTarget: filaOrigen, cTarget: 4 },
+        { nombre: 'Superior',  deltaF: -1, deltaC: 0,  fTarget: 0,          cTarget: colOrigen },
+        { nombre: 'Inferior',  deltaF: 1,  deltaC: 0,  fTarget: 4,          cTarget: colOrigen }
+    ];
 
-    // 2. ATAQUE VERTICAL
-    let sumaColumna = 0;
-    for (let f = 1; f <= 3; f++) {
-        if (f !== filaOrigen) {
-            sumaColumna += obtenerValorCartaSuperior(f, colOrigen);
-        }
-    }
-    agregarLogCombate(`⚔️ Ataque Vertical (Columna ${colOrigen}): Fuerza total = ${sumaColumna}`, 'ataque');
-    evaluarAtaqueAFigura(0, colOrigen, sumaColumna, 'Superior');
-    evaluarAtaqueAFigura(4, colOrigen, sumaColumna, 'Inferior');
+    direcciones.forEach(dir => procesarAtaqueDireccion(filaOrigen, colOrigen, dir));
 }
 
-function obtenerValorCartaSuperior(fila, columna) {
+function procesarAtaqueDireccion(filaOrigen, colOrigen, config) {
+    const { nombre, deltaF, deltaC, fTarget, cTarget } = config;
+    const cartasAtacantes = [];
+
+    let f = filaOrigen + deltaF;
+    let c = colOrigen + deltaC;
+
+    // Recorrer casillas del centro (1 a 3) acumulando los objetos de las cartas superiores
+    while (f >= 1 && f <= 3 && c >= 1 && c <= 3) {
+        const cartaSuperior = obtenerCartaSuperior(f, c);
+        if (cartaSuperior) {
+            cartasAtacantes.push(cartaSuperior);
+        }
+        f += deltaF;
+        c += deltaC;
+    }
+
+    if (cartasAtacantes.length > 0) {
+        evaluarAtaqueAFigura(fTarget, cTarget, cartasAtacantes, nombre);
+    }
+}
+
+/**
+ * Devuelve un objeto con la información completa de la carta superior visible
+ */
+function obtenerCartaSuperior(fila, columna) {
     const casilla = obtenerCasilla(fila, columna);
-    if (!casilla) return 0;
+    if (!casilla) return null;
 
     const cartas = casilla.querySelectorAll('.carta');
-    if (cartas.length === 0) return 0;
+    if (cartas.length === 0) return null;
 
-    const cartaSuperior = cartas[cartas.length - 1];
-    return convertirValorANumero(cartaSuperior.dataset.valor);
+    const cartaElemento = cartas[cartas.length - 1];
+    const valorRaw = cartaElemento.dataset.valor;
+	const paloRaw = cartaElemento.dataset.palo;
+    
+    return {
+        valor: convertirValorANumero(valorRaw),
+        palo: paloRaw,
+        color: obtenerColorDePalo(paloRaw),
+        elemento: cartaElemento
+    };
 }
 
-function evaluarAtaqueAFigura(filaObjetivo, colObjetivo, fuerzaAtaque, posicion) {
+/**
+ * Evalúa el ataque sobre una figura del perímetro resolviendo la fuerza filtrada
+ * como un valor numérico entero para evitar errores de conversión a texto.
+ * 
+ * @param {number} filaObjetivo - Coordenada de fila de la casilla objetivo.
+ * @param {number} colObjetivo - Coordenada de columna de la casilla objetivo.
+ * @param {Array<Object>} cartasAtacantes - Arreglo de objetos { valor, palo, color }.
+ * @param {string} direccionNombre - Nombre de la dirección ('Izquierda', 'Derecha', etc.).
+ */
+function evaluarAtaqueAFigura(filaObjetivo, colObjetivo, cartasAtacantes, direccionNombre) {
     const casillaFigura = obtenerCasilla(filaObjetivo, colObjetivo);
     if (!casillaFigura) return;
 
     const estado = casillaFigura.getAttribute("data-estado");
-    if (estado !== "viva") return; // Solo evalúa si hay una figura viva
+    if (estado !== "viva") return;
 
-    const cartaFigura = Array.from(casillaFigura.querySelectorAll('.carta'))
+    // Buscar la carta de la figura dentro de la casilla
+    const cartaFiguraEl = Array.from(casillaFigura.querySelectorAll('.carta'))
         .find(c => ['J', 'Q', 'K'].includes(c.dataset.valor));
 
-    if (!cartaFigura) return;
+    if (!cartaFiguraEl) return;
 
-    const valorBaseFigura = convertirValorANumero(cartaFigura.dataset.valor);
+    const tipoFigura = cartaFiguraEl.dataset.valor;
+    const paloFigura = cartaFiguraEl.dataset.palo;
+    const colorFigura = obtenerColorDePalo(cartaFiguraEl.dataset.palo);
+
+    // 1. Filtrar el arreglo de objetos según la resistencia de la figura
+    const cartasEfectivas = cartasAtacantes.filter(carta => {
+        if (tipoFigura === 'J') return true;                          // Sota: recibe todo
+        if (tipoFigura === 'Q') return carta.color === colorFigura;   // Reina: mismo color
+        if (tipoFigura === 'K') return carta.palo === paloFigura;     // Rey: mismo palo
+        return false;
+    });
+
+    // 2. CONVERSIÓN A NÚMERO: Sumar la propiedad .valor de cada carta
+    const fuerzaBruta = cartasAtacantes.reduce((suma, c) => suma + (Number(c.valor) || 0), 0);
+    const fuerzaEfectiva = cartasEfectivas.reduce((suma, c) => suma + (Number(c.valor) || 0), 0);
+
+    const valorBaseFigura = convertirValorANumero(tipoFigura);
     const armadura = parseInt(casillaFigura.getAttribute("data-armadura") || "0");
     const defensaTotal = valorBaseFigura + armadura;
 
-    if (fuerzaAtaque > defensaTotal) {
+    // 3. Impresión de mensajes usando los números calculados
+    if (fuerzaEfectiva > 0) {
+        agregarLogCombate(
+            `⚔️ Ataque ${direccionNombre} -> ${tipoFigura} de ${paloFigura}: Fuerza Efectiva = ${fuerzaEfectiva} (Bruta: ${fuerzaBruta})`,
+            'ataque'
+        );
+    }
+
+    if (fuerzaEfectiva > defensaTotal) {
         casillaFigura.setAttribute("data-estado", "derrotada");
         actualizarEstadoJuego();
-        agregarLogCombate(`💥 ¡ÉXITO! Figura ${cartaFigura.dataset.valor} (${posicion}) derrotada. Fuerza ${fuerzaAtaque} > Defensa ${defensaTotal}`, 'victoria');
-    } else {
-        agregarLogCombate(`🛡️ Figura ${cartaFigura.dataset.valor} (${posicion}) resistió el ataque. Fuerza ${fuerzaAtaque} <= Defensa ${defensaTotal}`, 'fallo');
+        agregarLogCombate(`💥 ¡ÉXITO! ${tipoFigura} de ${paloFigura} derrotada.`, 'victoria');
+    } else if (fuerzaBruta > 0) {
+        agregarLogCombate(`🛡️ ${tipoFigura} de ${paloFigura} resistió el ataque.`, 'fallo');
     }
 }
 
@@ -231,6 +285,16 @@ function agregarLogCombate(texto, tipo = 'info') {
 // ==========================================
 // 6. UTILIDADES Y AUXILIARES
 // ==========================================
+
+function obtenerColorDePalo(paloNormalizado) {
+    if (['corazones', 'diamantes'].includes(paloNormalizado)) {
+        return 'rojo';
+    }
+    if (['picas', 'treboles'].includes(paloNormalizado)) {
+        return 'negro';
+    }
+    return '';
+}
 
 function recargarArmaduraFigura(casilla) {
     const cartas = Array.from(casilla.querySelectorAll('.carta'));

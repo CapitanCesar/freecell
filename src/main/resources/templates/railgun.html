@@ -23,7 +23,8 @@
 				 th:classappend="${carta.palo}"
                  draggable="true"
                  ondragstart="arrastrarRobo(event)"
-                 th:data-valor="${carta.valor}"
+				 th:data-valor="${carta.valor}"
+				 th:data-palo="${carta.palo}"
                  th:data-es-figura="${carta.valor == 'J' || carta.valor == 'Q' || carta.valor == 'K'}">
                 <span th:text="${carta.valor}"></span>
                 <span th:text="${carta.simbolo}"></span>
@@ -42,6 +43,8 @@
                     
                     <div th:class="${esEsquina ? 'casilla-riel esquina' : (esPerimetro ? 'casilla-riel perimetro' : 'casilla-riel centro')}"
 					     th:title="${#lists.size(tablero[f][c]) + ' carta(s)'}"
+						 th:data-fila="${f}"
+						 th:data-columna="${c}"
                          ondragover="permitirSoltar(event)"
                          ondrop="soltarEnCasilla(event)">
                         
@@ -49,7 +52,8 @@
                         <div th:each="carta : ${tablero[f][c]}" 
                              class="carta" 
 							 th:classappend="${carta.palo}"
-                             th:data-valor="${carta.valor}">
+							 th:data-valor="${carta.valor}"
+                             th:data-palo="${carta.palo}">
                             <span th:text="${carta.valor}"></span>
                             <span th:text="${carta.simbolo}"></span>
                         </div>
