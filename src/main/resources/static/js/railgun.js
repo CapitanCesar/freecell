@@ -72,11 +72,24 @@ function esMovimientoPermitido(casillaDestino, datosCarta, esPerimetro) {
 // 3. LÓGICA DEL PERÍMETRO
 // ==========================================
 
+/**
+ * Procesa la colocación de cartas en las casillas del perímetro (Figuras y Armaduras).
+ * Garantiza que solo las figuras con estado "viva" puedan recibir incrementos de armadura.
+ * 
+ * @param {HTMLElement} casilla - Elemento del DOM que representa la casilla del perímetro.
+ * @param {Object} datosCarta - Información de la carta (valor, esFigura, etc.).
+ * @param {HTMLElement} cartaElemento - Elemento HTML de la carta que se desplaza.
+ */
 function procesarPerimetro(casilla, datosCarta, cartaElemento) {
+    // 1. Verificar si hay una figura en la casilla y obtener su estado actual
     const tieneFigura = Array.from(casilla.querySelectorAll('.carta'))
         .some(c => ['J', 'Q', 'K'].includes(c.dataset.valor));
 
+    const estadoFigura = casilla.getAttribute("data-estado");
+
+    // 2. CASO A: Colocación de una nueva Figura (J, Q, K)
     if (datosCarta.esFigura) {
+        // No permite colocar una figura si la casilla ya contiene una
         if (tieneFigura) return;
 
         colocarCartaEnCasilla(casilla, cartaElemento);
@@ -84,13 +97,20 @@ function procesarPerimetro(casilla, datosCarta, cartaElemento) {
         casilla.setAttribute("data-armadura", "0");
         agregarLogCombate(`Figura ${datosCarta.valor} colocada en el perímetro.`, 'info');
 
+    // 3. CASO B: Colocación de Armadura (Cartas numéricas del 2 al 10)
     } else if (datosCarta.valor !== 'A') {
-        if (!tieneFigura) return;
+        // CONDICIÓN CORREGIDA: Requiere que exista la figura Y que su estado sea estrictamente "viva"
+        if (!tieneFigura || estadoFigura !== "viva") {
+            agregarLogCombate(`Acción no permitida: La figura no está viva para recibir armadura.`, 'fallo');
+            return;
+        }
 
         colocarCartaEnCasilla(casilla, cartaElemento);
         recargarArmaduraFigura(casilla);
         const armaduraTotal = casilla.getAttribute("data-armadura");
         agregarLogCombate(`Armadura incrementada a +${armaduraTotal} en la figura.`, 'info');
+
+    // 4. CASO C: Los Ases ('A') no se pueden usar en el perímetro
     } else {
         return;
     }
@@ -256,14 +276,13 @@ function evaluarAtaqueAFigura(filaObjetivo, colObjetivo, cartasAtacantes, direcc
             `⚔️ Ataque ${direccionNombre} -> ${tipoFigura} de ${paloFigura}: Fuerza Efectiva = ${fuerzaEfectiva} (Bruta: ${fuerzaBruta})`,
             'ataque'
         );
-    }
-
-    if (fuerzaEfectiva > defensaTotal) {
-        casillaFigura.setAttribute("data-estado", "derrotada");
-        actualizarEstadoJuego();
-        agregarLogCombate(`💥 ¡ÉXITO! ${tipoFigura} de ${paloFigura} derrotada.`, 'victoria');
-    } else if (fuerzaBruta > 0) {
-        agregarLogCombate(`🛡️ ${tipoFigura} de ${paloFigura} resistió el ataque.`, 'fallo');
+		if (fuerzaEfectiva > defensaTotal) {
+		    casillaFigura.setAttribute("data-estado", "derrotada");
+		    actualizarEstadoJuego();
+		    agregarLogCombate(`💥 ¡ÉXITO! ${tipoFigura} de ${paloFigura} derrotada.`, 'victoria');
+		} else if (fuerzaBruta > 0) {
+		    agregarLogCombate(`🛡️ ${tipoFigura} de ${paloFigura} resistió el ataque.`, 'fallo');
+		}
     }
 }
 
