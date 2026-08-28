@@ -13,10 +13,14 @@
     /* Colores de cartas y bordes */
     --color-carta-roja: #dc3545;
     --color-carta-negra: #212529;
+	--color-carta-verde: #28a745;
+	--color-carta-amarilla: #e0a800;
     --border-faint: rgba(255, 255, 255, 0.15);
     --border-dashed: rgba(255, 255, 255, 0.3);
     
-    /* Tipografía */
+	--color-armadura: #0d6efd;
+
+	    /* Tipografía */
     --fuente-app: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -52,7 +56,7 @@ h1 {
 
 /* Componente base de Carta */
 .carta {
-    background-color: #ffffff;
+    background-color: var(--color-texto-blanco);
     border-radius: 6px;
     padding: 8px;
     text-align: center;
@@ -64,8 +68,13 @@ h1 {
     width: 85%;
 }
 
-.rojo { color: var(--color-carta-roja); }
-.negro { color: var(--color-carta-negra); }
+/* Colores base por defecto (2 colores) */
+.carta.corazones, .carta.diamantes { color: var(--color-carta-roja); }
+.carta.picas, .carta.treboles { color: var(--color-carta-negra); }
+
+/* Sobrescritura cuando la clase .baraja-cuatro-colores está presente en el body */
+.baraja-cuatro-colores .carta.diamantes { color: var(--color-carta-amarilla); }
+.baraja-cuatro-colores .carta.treboles { color: var(--color-carta-verde); }
 
 /* Paneles de información e instrucciones */
 .panel-info {
@@ -142,6 +151,46 @@ h1 {
     font-size: 16px;
 }
 
+.input-colores {
+    width: 100%;
+    padding: 10px 35px 10px 10px; /* Padding derecho amplio para no pisar la flecha */
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-size: 16px;
+    background-color: #ffffff;
+    color: #000000;
+    cursor: pointer;
+    box-sizing: border-box;
+
+    /* Ocultar la flecha por defecto del navegador */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+
+    /* Insertar una flecha personalizada en formato SVG */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Efecto al seleccionar o hacer foco en el elemento */
+.input-colores:focus, 
+.input-semilla:focus {
+    outline: none;
+    border-color: var(--color-acento);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+/* Estilo para las opciones del menú desplegable */
+.input-colores option {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 10px;
+    font-size: 14px;
+}
+
 .boton-jugar {
     background-color: var(--color-acento);
     color: #000000;
@@ -214,11 +263,12 @@ h1 {
     display: flex;
     flex-direction: column;
     gap: 5px;
+	align-items: center;
 }
 
 .etiqueta-zona {
     font-size: 11px;
-    color: #a3cfbb;
+    color:var(--color-texto-suave);
     margin-bottom: 5px;
     user-select: none;
     text-align: center;
@@ -292,14 +342,14 @@ h1 {
 
 /* Resaltado para casillas con figura viva */
 .casilla-riel.perimetro[data-estado="viva"] {
-    border: 2px solid #28a745;
-    box-shadow: 0 0 8px rgba(40, 167, 69, 0.5);
+    border: 2px solid var(--color-carta-verde);
+    box-shadow: 0 0 8px var(--color-carta-verde);
     position: relative;
 }
 
 /* Resaltado para casillas con figura derrotada */
 .casilla-riel.perimetro[data-estado="derrotada"] {
-    border: 2px solid #dc3545;
+    border: 2px solid var(--color-carta-roja);
     opacity: 0.6;
     position: relative;
 }
@@ -310,13 +360,13 @@ h1 {
     position: absolute;
     top: -10px;
     right: -10px;
-    background-color: #0d6efd;
-    color: #ffffff;
+    background-color: var(--color-armadura);
+    color: var(--color-texto-blanco);
     font-size: 11px;
     font-weight: bold;
     padding: 2px 6px;
     border-radius: 10px;
-    border: 1px solid #ffffff;
+    border: 1px solid var(--color-texto-blanco);
     z-index: 10;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }

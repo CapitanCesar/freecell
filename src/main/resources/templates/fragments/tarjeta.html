@@ -8,12 +8,18 @@
         <p th:text="${descripcion}">Descripción de la partida</p>
 
         <form th:action="@{${ruta}}" method="get" class="formulario-semilla">
-            <div class="grupo-campo">
-                <label>Número de Semilla:</label>
-                <input type="number" name="semilla" placeholder="Ej. 12345" class="input-semilla">
-            </div>
+			<div class="grupo-campo">
+			    <label for="semilla">Número de Semilla:</label>
+			    <input type="number" id="semilla" name="semilla" placeholder="Ej. 12345" class="input-semilla">
 
-            <div class="grupo-botones">
+			    <label for="selector-colores" style="margin-top: 10px;">Baraja de Colores:</label>
+			    <select id="selector-colores" name="colores" class="input-colores">
+			        <option value="estandar">Colores Estándar (Rojo / Negro)</option>
+			        <option value="cuatro">Baraja de 4 Colores (Corazones: Rojo, Diamantes: Amarillo, Picas: Negro, Tréboles: Verde)</option>
+			    </select>
+			</div>
+
+			<div class="grupo-botones">
                 <button type="submit" class="boton-jugar">Iniciar Juego</button>
             </div>
         </form>

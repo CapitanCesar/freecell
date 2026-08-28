@@ -43,7 +43,7 @@
                  th:id="'carta-' + ${colStat.index} + '-' + ${cartaStat.index}"
                  draggable="true"
                  ondragstart="arrastrar(event)"
-                 th:classappend="${carta.color}"
+                 th:classappend="${carta.palo}"
                  th:data-valor="${carta.valor}"
                  th:data-color="${carta.color}"
                  th:data-palo="${carta.palo}">

@@ -1,3 +1,20 @@
+// Se ejecuta al cargar el DOM para aplicar la configuración recibida en la URL
+document.addEventListener('DOMContentLoaded', () => {
+    aplicarConfiguracionColores();
+});
+
+/**
+ * Lee la URL y aplica la clase CSS para baraja de 4 colores si se especifica
+ */
+function aplicarConfiguracionColores() {
+    const parametrosURL = new URLSearchParams(window.location.search);
+    const modoColores = parametrosURL.get('colores');
+
+    if (modoColores === 'cuatro') {
+        document.body.classList.add('baraja-cuatro-colores');
+    }
+}
+
 /**
  * LÓGICA DE INTERACCIÓN Y REGLAS DE SUPERMOVIMIENTOS EN FREECELL
  */

@@ -25,7 +25,11 @@ public class HomeController {
      * Procesa la semilla y carga el tablero de juego
      */
     @GetMapping("/freecell")
-    public String iniciarFreecell(@RequestParam(name = "semilla", required = false) Long semilla, Model model) {
+    public String iniciarFreecell(
+    		@RequestParam(name = "semilla", required = false) Long semilla,
+    		@RequestParam(name = "colores", required = false) String colores,
+    		Model model
+    	) {
         // Si no se introduce semilla, generamos una aleatoria basada en el tiempo actual
         if (semilla == null) {
             semilla = System.currentTimeMillis() % 100000;
@@ -49,7 +53,11 @@ public class HomeController {
     }
 
     @GetMapping("/railgun")
-    public String iniciarRailgun(@RequestParam(name = "semilla", required = false) Long semilla, Model model) {
+    public String iniciarRailgun(
+    		@RequestParam(name = "semilla", required = false) Long semilla,
+    		@RequestParam(name = "colores", required = false) String colores,
+    		Model model
+    	) {
         if (semilla == null) {
             semilla = System.currentTimeMillis() % 100000;
         }
@@ -98,7 +106,7 @@ public class HomeController {
 
     private List<Carta> crearMazoCanonDeRiel() {
         List<Carta> mazo = new ArrayList<>();
-        String[] palos = {"Corazones", "Diamantes", "Tréboles", "Picas"};
+        String[] palos = {"corazones", "diamantes", "treboles", "picas"};
         String[] simbolos = {"♥", "♦", "♣", "♠"};
         String[] colores = {"rojo", "rojo", "negro", "negro"};
         String[] valores = {"A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
@@ -113,7 +121,7 @@ public class HomeController {
 
     private List<Carta> crearMazoCartaBlanca() {
         List<Carta> mazo = new ArrayList<>();
-        String[] palos = {"Corazones", "Diamantes", "Tréboles", "Picas"};
+        String[] palos = {"corazones", "diamantes", "treboles", "picas"};
         String[] simbolos = {"♥", "♦", "♣", "♠"};
         String[] colores = {"rojo", "rojo", "negro", "negro"};
         String[] valores = {"A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};

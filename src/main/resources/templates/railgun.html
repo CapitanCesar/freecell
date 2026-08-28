@@ -20,7 +20,7 @@
             <div th:each="carta, iter : ${mazo}" 
                  th:id="${'carta-robo-' + iter.index}"
                  class="carta" 
-                 th:classappend="${carta.color}"
+				 th:classappend="${carta.palo}"
                  draggable="true"
                  ondragstart="arrastrarRobo(event)"
                  th:data-valor="${carta.valor}"
@@ -48,7 +48,7 @@
                         <!-- Renderizar la lista/pila de cartas dentro de la casilla -->
                         <div th:each="carta : ${tablero[f][c]}" 
                              class="carta" 
-                             th:classappend="${carta.color}"
+							 th:classappend="${carta.palo}"
                              th:data-valor="${carta.valor}">
                             <span th:text="${carta.valor}"></span>
                             <span th:text="${carta.simbolo}"></span>
